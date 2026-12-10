@@ -1,0 +1,117 @@
+[
+ {
+  "display_name": "RAWM HS Receiver",
+  "product_id": "2346",
+  "vendor_id": "1915",
+  "receiver": true,
+  "boost_polling_rates": [
+   2000,
+   4000,
+   8000
+  ],
+  "slow": false,
+  "light": true
+ },
+ {
+  "display_name": "RAWM HS Receiver",
+  "product_id": "234b",
+  "vendor_id": "1915",
+  "receiver": true,
+  "boost_polling_rates": [
+   2000,
+   4000,
+   8000
+  ],
+  "slow": false,
+  "light": true
+ },
+ {
+  "display_name": "LEVIATHAN V4",
+  "product_id": "234a",
+  "vendor_id": "1915",
+  "keys": [
+   {
+    "id": [
+     10
+    ],
+    "name": "M1"
+   },
+   {
+    "id": [
+     12
+    ],
+    "name": "M3"
+   },
+   {
+    "id": [
+     11
+    ],
+    "name": "M2"
+   },
+   {
+    "id": [
+     13
+    ],
+    "name": "M4",
+    "visible": false
+   },
+   {
+    "id": [
+     14
+    ],
+    "name": "M5"
+   },
+   {
+    "id": [
+     15
+    ],
+    "name": "M6"
+   },
+   {
+    "id": [
+     16
+    ],
+    "name": "M7"
+   }
+  ],
+  "cpi_range": [
+   50,
+   45000
+  ],
+  "cpi_step": 50,
+  "cpi_xy": true,
+  "polling_rates": [
+   125,
+   250,
+   500,
+   1000,
+   2000,
+   4000,
+   8000
+  ],
+  "power_modes": [
+   "Office",
+   "LP",
+   "HP"
+  ],
+  "power_modes2": [
+   "Office",
+   "LP",
+   "HP",
+   "Gaming+"
+  ],
+  "lods": [
+   "LOW",
+   "MEDIUM",
+   "HIGH"
+  ],
+  "glass_mode": true,
+  "models": [
+   "black",
+   "white",
+   "blue"
+  ],
+  "sensor": "PAW3950",
+  "light": true
+ }
+]

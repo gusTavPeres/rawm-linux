@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=RAWM Hub
+Comment=Configurar mouse RAWM (DPI, botões, macros, perfis, LED, sem fio)
+Exec=python3 @DIR@/rawm_gui.py
+Icon=input-mouse
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupWMClass=io.github.gustavtperes.RawmHub
+Keywords=mouse;rawm;leviathan;dpi;macro;

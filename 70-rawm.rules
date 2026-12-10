@@ -1,0 +1,5 @@
+# RAWM: receptor (1915:2346) e mouse no cabo (1915:234a): acesso do usuario logado a interface
+# vendor (usage page 0xFF00, interface USB 2), usada pelo rawm.py/rawm-gui. Precisa vir antes de 73-seat-late.rules.
+# Instalar: sudo cp 70-rawm.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger -s hidraw
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="2346|234a", ENV{.rawm_rx}="1"
+ENV{.rawm_rx}=="1", ATTRS{bInterfaceNumber}=="02", TAG+="uaccess"
