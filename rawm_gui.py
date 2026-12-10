@@ -220,6 +220,25 @@ class Backend(threading.Thread):
             time.sleep(0.4)
             self.query(c, ch)
 
+    def reboot_mouse(self, seq):
+        """Envia seq (que termina reiniciando o mouse) e relê tudo quando ele voltar: o firmware
+        pode ter mudado (canal gaming muda "r" do mouse e do receptor)."""
+        c, ch = self.mouse()
+        if not c:
+            self.post("toast", "Mouse não conectado")
+            return
+        c.link.send_seq(ch, seq)
+        c.info.pop(ch, None)
+        c.pending.pop(ch, None)
+        self.publish()
+        # receptor: o query dele puxa o do mouse; se o mouse ainda nao voltou, o keepalive tenta a cada 3 s
+        threading.Timer(4, self.call, (self.requery_path, c.path)).start()
+
+    def requery_path(self, path):
+        c = self.conns.get(path)
+        if c:
+            self.query(c, None)
+
     def send_rx(self, seq):
         rx = self.receiver()
         if rx:
@@ -1408,7 +1427,7 @@ class Window(Adw.ApplicationWindow):
         r = Adw.ActionRow(title="Reiniciar o mouse")
         b = Gtk.Button(label="Reiniciar", valign=Gtk.Align.CENTER)
         b.connect("clicked", lambda *_: self.backend.call(
-            self.backend.send_mouse, [(R.CMD_ACTION, R.action_body(R.ACTION_REBOOT, 0))], False))
+            self.backend.reboot_mouse, [(R.CMD_ACTION, R.action_body(R.ACTION_REBOOT, 0))]))
         r.add_suffix(b)
         g.add(r)
         r = Adw.ActionRow(title="Restaurar padrão de fábrica", subtitle="Apaga DPI, botões, macros e perfis do mouse")
@@ -1469,8 +1488,8 @@ class Window(Adw.ApplicationWindow):
         if want == self.gaming():
             return
         def do():
-            self.backend.call(self.backend.send_mouse, [(R.CMD_CONFIG, R.cfg_body(R.CFG_GAMING_ONLY, int(want))),
-                                                        (R.CMD_ACTION, R.action_body(R.ACTION_REBOOT, 0))], False)
+            self.backend.call(self.backend.reboot_mouse, [(R.CMD_CONFIG, R.cfg_body(R.CFG_GAMING_ONLY, int(want))),
+                                                          (R.CMD_ACTION, R.action_body(R.ACTION_REBOOT, 0))])
         self.confirm("Trocar o canal de firmware?", "O mouse vai reiniciar.", "Trocar e reiniciar", do, False)
         self.refresh()
 
